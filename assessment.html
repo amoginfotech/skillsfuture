@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Readiness Assessment – SkillsFuture</title>
+    <meta name="description"
+        content="Take the free 90-minute AI Readiness Assessment to find your level and start your journey with SkillsFuture.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/assessment.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="ap-nav">
+        <a href="index.html" class="brand">
+            <img src="assets/img/logo.svg" alt="SkillsFuture" height="40" style="display:block;">
+        </a>
+        <div style="font-size:0.82rem;color:var(--text-muted);">AI Readiness Assessment &nbsp;·&nbsp; <span
+                style="color:var(--accent);">Confidential</span></div>
+    </nav>
+
+    <!-- TIMER BAR -->
+    <div class="timer-bar" id="timerBar">
+        <div>
+            <div class="timer-label">Time Remaining</div>
+            <div class="timer-display"><span id="timerDisplay">90:00</span></div>
+        </div>
+        <div class="timer-wrap progress-wrap">
+            <div class="timer-progress">
+                <div class="timer-progress-bar" id="timerProgressBar" style="width:100%;"></div>
+            </div>
+        </div>
+        <div style="text-align:right;">
+            <div class="timer-label">Duration</div>
+            <div style="font-size:0.9rem;font-weight:700;color:var(--text-white);">90 Min</div>
+        </div>
+    </div>
+
+    <!-- PASTE TOAST -->
+    <div id="pasteToast"><i class="bi bi-clipboard-x-fill"></i> Pasting is not allowed in this assessment.</div>
+
+    <!-- CHEATING BANNER -->
+    <div id="cheatBanner"><i class="bi bi-exclamation-triangle-fill"></i> ⚠️ Tab switch detected! This has been logged.
+    </div>
+
+    <main>
+        <div class="container" style="max-width:820px;">
+
+            <!-- INTRO -->
+            <div class="intro-card" data-aos="fade-up">
+                <div class="intro-badge"><i class="bi bi-clipboard2-pulse-fill"></i> FREE Assessment</div>
+                <h1 style="font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;margin-bottom:12px;">
+                    AI Readiness Assessment
+                </h1>
+                <p style="font-size:1rem;color:var(--text-muted);line-height:1.75;max-width:580px;margin-bottom:20px;">
+                    This 90-minute online assessment evaluates your AI knowledge, programming logic, and workflow
+                    thinking.
+                    Your score places you into the right level — no guesswork, no wasted time.
+                </p>
+                <div style="display:flex;gap:20px;flex-wrap:wrap;">
+                    <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;"><i class="bi bi-clock-fill"
+                            style="color:var(--accent);"></i> 90 Minutes</div>
+                    <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;"><i class="bi bi-laptop-fill"
+                            style="color:var(--accent);"></i> Online</div>
+                    <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;"><i
+                            class="bi bi-shield-check-fill" style="color:var(--green);"></i> Auto-Scored</div>
+                    <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;"><i class="bi bi-trophy-fill"
+                            style="color:var(--gold);"></i> 90 Marks Total</div>
+                </div>
+                <!-- Candidate info -->
+                <div style="margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                    <div>
+                        <label style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:6px;">Full
+                            Name *</label>
+                        <input type="text" id="cName" placeholder="Your name" class="url-input" style="margin:0;">
+                    </div>
+                    <div>
+                        <label style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:6px;">Email
+                            *</label>
+                        <input type="email" id="cEmail" placeholder="you@email.com" class="url-input" style="margin:0;">
+                    </div>
+                    <div>
+                        <label
+                            style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:6px;">Qualification</label>
+                        <input type="text" id="cQual" placeholder="e.g. BE, MBA, BSc" class="url-input"
+                            style="margin:0;">
+                    </div>
+                    <div>
+                        <label style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:6px;">Years
+                            of Experience</label>
+                        <input type="text" id="cExp" placeholder="e.g. 0, 2, 5+" class="url-input" style="margin:0;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- API KEY CONFIG -->
+            <div class="api-panel">
+                <label><i class="bi bi-key-fill" style="color:var(--accent);"></i> &nbsp;Gemini API Key <span
+                        style="color:var(--text-muted);font-weight:400;">(required for AI scoring)</span></label>
+                <input type="password" id="geminiApiKey" placeholder="Paste your Gemini API key here (AIza…)">
+                <div class="api-hint">Your key stays in your browser only — never sent anywhere else. Get a free key at
+                    <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a>. Without
+                    a key, answers are scored using keyword matching.
+                </div>
+            </div>
+
+            <form id="assessmentForm" novalidate>
+
+                <!-- ═══════════════════════════ SECTION 1 ═══════════════════════════ -->
+                <div class="section-header">
+                    <div class="section-num">1</div>
+                    <div>
+                        <h3>AI &amp; Prompt Engineering Basics</h3>
+                        <p>Conceptual understanding of AI, LLMs and prompt design</p>
+                    </div>
+                    <div class="section-marks">20 Marks</div>
+                </div>
+
+                <!-- Q1 -->
+                <div class="q-card">
+                    <div class="q-label">Q1 · MCQ · 5 Marks</div>
+                    <div class="q-text">What causes hallucination in Large Language Models (LLMs)?</div>
+                    <div class="mcq-options" id="q1">
+                        <div class="mcq-option"><input type="radio" name="q1" id="q1a" value="A"><label for="q1a">A. Low
+                                internet speed</label></div>
+                        <div class="mcq-option"><input type="radio" name="q1" id="q1b" value="B"><label for="q1b">B.
+                                Token probability prediction model limitations</label></div>
+                        <div class="mcq-option"><input type="radio" name="q1" id="q1c" value="C"><label for="q1c">C. GPU
+                                overheating</label></div>
+                        <div class="mcq-option"><input type="radio" name="q1" id="q1d" value="D"><label for="q1d">D.
+                                Incorrect Python syntax</label></div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="q-card">
+                    <div class="q-label">Q2 · Short Answer · 5 Marks</div>
+                    <div class="q-text">Explain the difference between:</div>
+                    <div class="q-sub">• A Prompt &nbsp;&nbsp;• A System Prompt &nbsp;&nbsp;• Few-shot Prompting</div>
+                    <textarea class="q-textarea" id="q2" placeholder="Type your answer here (3–4 lines each)…"
+                        rows="7"></textarea>
+                </div>
+
+                <!-- Q3 -->
+                <div class="q-card">
+                    <div class="q-label">Q3 · Practical Prompt Task · 5 Marks</div>
+                    <div class="q-text">Write a prompt for this requirement:</div>
+                    <div class="q-sub"
+                        style="background:rgba(14,165,233,0.06);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:14px;">
+                        "Summarize this 5-page client document and extract risks in JSON format."<br>
+                        Your prompt must: produce structured JSON, minimise hallucination, include clear instructions.
+                    </div>
+                    <textarea class="q-textarea" id="q3" placeholder="Write your prompt here…" rows="8"></textarea>
+                </div>
+
+                <!-- Q4 -->
+                <div class="q-card">
+                    <div class="q-label">Q4 · Applied AI Awareness · 5 Marks</div>
+                    <div class="q-text">Which of the following AI tools have you worked with? <span
+                            style="color:var(--text-muted);font-weight:400;">(Select all that apply)</span></div>
+                    <div class="checkbox-options" id="q4">
+                        <div class="checkbox-option"><input type="checkbox" id="q4a" value="OpenAI API"><label
+                                for="q4a">OpenAI API</label></div>
+                        <div class="checkbox-option"><input type="checkbox" id="q4b" value="Azure OpenAI"><label
+                                for="q4b">Azure OpenAI</label></div>
+                        <div class="checkbox-option"><input type="checkbox" id="q4c" value="LangChain"><label
+                                for="q4c">LangChain</label></div>
+                        <div class="checkbox-option"><input type="checkbox" id="q4d" value="LlamaIndex"><label
+                                for="q4d">LlamaIndex</label></div>
+                        <div class="checkbox-option"><input type="checkbox" id="q4e" value="Copilot Studio"><label
+                                for="q4e">Copilot Studio</label></div>
+                        <div class="checkbox-option"><input type="checkbox" id="q4f" value="Vertex AI"><label
+                                for="q4f">Vertex AI</label></div>
+                        <div class="checkbox-option"><input type="checkbox" id="q4g" value="None"><label for="q4g">None
+                                of the above</label></div>
+                    </div>
+                    <div style="margin-top:14px;">
+                        <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">Briefly describe what
+                            you built (if applicable):</div>
+                        <textarea class="q-textarea" id="q4text" placeholder="Describe your experience…"
+                            rows="3"></textarea>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════ SECTION 2 ═══════════════════════════ -->
+                <div class="section-header">
+                    <div class="section-num">2</div>
+                    <div>
+                        <h3>Programming &amp; Logic</h3>
+                        <p>Python fundamentals, debugging, and API awareness</p>
+                    </div>
+                    <div class="section-marks">30 Marks</div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="q-card">
+                    <div class="q-label">Q5 · Python Output · 5 Marks</div>
+                    <div class="q-text">What will be the output of this code?</div>
+                    <div class="code-block">data = {"a": 10, "b": 20}
+                        for key in data:
+                        print(key, data[key])</div>
+                    <textarea class="q-textarea" id="q5" placeholder="Write the exact output here…" rows="3"></textarea>
+                </div>
+
+                <!-- Q6 -->
+                <div class="q-card">
+                    <div class="q-label">Q6 · Coding Task · 10 Marks</div>
+                    <div class="q-text">Write a Python function that:</div>
+                    <div class="q-sub">• Takes a list of numbers<br>• Returns only the even numbers<br>• Sorts them in
+                        descending order</div>
+                    <textarea class="q-textarea" id="q6"
+                        placeholder="def filter_evens(numbers):&#10;    # your code here&#10;    pass" rows="8"
+                        style="font-family:'JetBrains Mono','Fira Code',monospace;"></textarea>
+                </div>
+
+                <!-- Q7 -->
+                <div class="q-card">
+                    <div class="q-label">Q7 · Conceptual · 5 Marks</div>
+                    <div class="q-text">What is an API? Explain how you would call an AI API from Python.</div>
+                    <textarea class="q-textarea" id="q7"
+                        placeholder="Explain APIs and show or describe a Python example…" rows="6"></textarea>
+                </div>
+
+                <!-- Q8 -->
+                <div class="q-card">
+                    <div class="q-label">Q8 · Debugging · 10 Marks</div>
+                    <div class="q-text">What is wrong with this code? Write the corrected version.</div>
+                    <div class="code-block">def add(x, y):
+                        return x + y</div>
+                    <textarea class="q-textarea" id="q8" placeholder="Identify the error and write the correct code…"
+                        rows="5" style="font-family:'JetBrains Mono','Fira Code',monospace;"></textarea>
+                </div>
+
+                <!-- ═══════════════════════════ SECTION 3 ═══════════════════════════ -->
+                <div class="section-header">
+                    <div class="section-num">3</div>
+                    <div>
+                        <h3>AI Workflow &amp; Agentic Thinking</h3>
+                        <p>This section separates serious candidates</p>
+                    </div>
+                    <div class="section-marks">25 Marks</div>
+                </div>
+
+                <!-- Q9 -->
+                <div class="q-card">
+                    <div class="q-label">Q9 · Conceptual · 5 Marks</div>
+                    <div class="q-text">What is RAG (Retrieval-Augmented Generation)? Explain in simple terms.</div>
+                    <textarea class="q-textarea" id="q9" placeholder="Explain RAG and why it's important…"
+                        rows="5"></textarea>
+                </div>
+
+                <!-- Q10 -->
+                <div class="q-card">
+                    <div class="q-label">Q10 · Agentic AI · 5 Marks</div>
+                    <div class="q-text">What is an AI Agent? What is the difference between:</div>
+                    <div class="q-sub">• A single-prompt AI interaction<br>• A multi-step agentic workflow</div>
+                    <textarea class="q-textarea" id="q10"
+                        placeholder="Explain AI agents and the difference in workflows…" rows="6"></textarea>
+                </div>
+
+                <!-- Q11 -->
+                <div class="q-card">
+                    <div class="q-label">Q11 · System Design · 10 Marks</div>
+                    <div class="q-text">Design an "AI Legal Document Analyzer for Rental Agreements".</div>
+                    <div class="q-sub">Describe: architecture, how data is stored, how AI retrieves context, and how you
+                        prevent hallucination.</div>
+                    <textarea class="q-textarea" id="q11"
+                        placeholder="Describe the system architecture and AI approach…" rows="10"></textarea>
+                </div>
+
+                <!-- Q12 -->
+                <div class="q-card">
+                    <div class="q-label">Q12 · Cloud Awareness · 5 Marks</div>
+                    <div class="q-text">Which cloud platforms have you used? <span
+                            style="color:var(--text-muted);font-weight:400;">(Select all that apply)</span></div>
+                    <div class="checkbox-options" id="q12" style="margin-bottom:14px;">
+                        <div class="checkbox-option"><input type="checkbox" id="q12a" value="Azure"><label
+                                for="q12a">Microsoft Azure</label></div>
+                        <div class="checkbox-option"><input type="checkbox" id="q12b" value="AWS"><label
+                                for="q12b">Amazon AWS</label></div>
+                        <div class="checkbox-option"><input type="checkbox" id="q12c" value="GCP"><label
+                                for="q12c">Google Cloud (GCP)</label></div>
+                        <div class="checkbox-option"><input type="checkbox" id="q12d" value="None"><label
+                                for="q12d">None / Not yet</label></div>
+                    </div>
+                    <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">If you have deployed an
+                        app to cloud, briefly describe it:</div>
+                    <textarea class="q-textarea" id="q12text" placeholder="Describe your deployment experience…"
+                        rows="3"></textarea>
+                </div>
+
+                <!-- ═══════════════════════════ SECTION 4 ═══════════════════════════ -->
+                <div class="section-header">
+                    <div class="section-num">4</div>
+                    <div>
+                        <h3>Industry &amp; Workflow Awareness</h3>
+                        <p>SDLC, Agile, and communication clarity</p>
+                    </div>
+                    <div class="section-marks">15 Marks</div>
+                </div>
+
+                <!-- Q13 -->
+                <div class="q-card">
+                    <div class="q-label">Q13 · SDLC · 5 Marks</div>
+                    <div class="q-text">What are the phases of the Software Development Life Cycle (SDLC)?</div>
+                    <textarea class="q-textarea" id="q13" placeholder="List and briefly describe each phase…"
+                        rows="5"></textarea>
+                </div>
+
+                <!-- Q14 -->
+                <div class="q-card">
+                    <div class="q-label">Q14 · Agile · 5 Marks</div>
+                    <div class="q-text">What is an Agile Sprint? Describe the typical activities within one.</div>
+                    <textarea class="q-textarea" id="q14"
+                        placeholder="Explain what a Sprint is and what happens during it…" rows="4"></textarea>
+                </div>
+
+                <!-- Q15 -->
+                <div class="q-card">
+                    <div class="q-label">Q15 · Short Essay · 5 Marks · (~200 words)</div>
+                    <div class="q-text">"Why AI will not replace developers — but will change how they work."</div>
+                    <div class="q-sub">This evaluates your thinking depth, maturity, and communication clarity.</div>
+                    <textarea class="q-textarea" id="q15" placeholder="Write your essay here (~200 words)…"
+                        rows="10"></textarea>
+                    <div style="text-align:right;margin-top:6px;font-size:0.78rem;color:var(--text-muted);"
+                        id="q15count">0 words</div>
+                </div>
+
+                <!-- ═══════════════════════════ SECTION 5 (OPTIONAL) ═══════════════════════════ -->
+                <div class="section-header" style="border-color:rgba(245,158,11,0.3);">
+                    <div class="section-num" style="background:linear-gradient(135deg,var(--gold) 0%,#f97316 100%);">5
+                    </div>
+                    <div>
+                        <h3>Level-3 Advanced Task <span
+                                style="font-size:0.8rem;font-weight:400;color:var(--text-muted);">(Optional)</span></h3>
+                        <p>Submit within 24 hours · Required for Level 3 eligibility</p>
+                    </div>
+                    <div class="section-marks"
+                        style="background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.35);">Bonus</div>
+                </div>
+
+                <div class="optional-card">
+                    <div class="optional-badge"><i class="bi bi-lightning-charge-fill"></i> Level 3 Entry Only</div>
+                    <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:20px;line-height:1.7;">
+                        Build a small AI-powered application using any tool or framework. Submit your GitHub and
+                        deployment links below. Also provide a README with architecture explanation. <strong
+                            style="color:var(--gold);">Candidates who cannot submit are not eligible for Level
+                            3.</strong>
+                    </p>
+                    <div>
+                        <label style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:6px;">GitHub
+                            Repository URL</label>
+                        <input type="url" id="q5github" class="url-input"
+                            placeholder="https://github.com/yourname/yourrepo">
+                        <label
+                            style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:6px;margin-top:10px;">Live
+                            Deployment URL</label>
+                        <input type="url" id="q5deploy" class="url-input" placeholder="https://yourapp.vercel.app">
+                        <label
+                            style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:6px;margin-top:10px;">Brief
+                            Description of What You Built</label>
+                        <textarea class="q-textarea" id="q5desc"
+                            placeholder="Describe the AI app, tools used, and architecture…" rows="5"></textarea>
+                    </div>
+                </div>
+
+                <!-- SUBMIT -->
+                <div class="submit-bar">
+                    <button type="button" class="btn-submit" id="submitBtn" onclick="submitAssessment()">
+                        <i class="bi bi-send-check-fill"></i> Submit Assessment
+                    </button>
+                    <div class="submit-note">
+                        MCQ answers are exact-matched instantly.<br>
+                        Descriptive &amp; coding answers are evaluated by <strong style="color:var(--accent);">Gemini
+                            AI</strong>.
+                    </div>
+                </div>
+                <!-- AI LOADING STATE -->
+                <div class="ai-loading" id="aiLoading">
+                    <div class="spinner"></div>
+                    <p>Gemini AI is evaluating your answers…<br><span style="font-size:0.8rem;">This may take 10–20
+                            seconds.</span></p>
+                </div>
+
+            </form><!-- end form -->
+        </div><!-- end container -->
+    </main>
+
+    <!-- ═══════════════ RESULTS OVERLAY ═══════════════ -->
+    <div id="resultsOverlay">
+        <div class="results-inner">
+            <div style="margin-bottom:24px;">
+                <img src="assets/img/logo.svg" alt="SkillsFuture" height="40">
+            </div>
+            <h2 style="font-size:clamp(1.5rem,4vw,2.2rem);margin-bottom:8px;">Your Assessment Results</h2>
+            <p style="color:var(--text-muted);margin-bottom:32px;" id="resultsCandidateName"></p>
+
+            <div class="score-ring">
+                <div class="score-num" id="totalScore">0</div>
+                <div class="score-of">out of 90</div>
+            </div>
+
+            <div id="placementBadge" class="placement-badge"></div>
+
+            <p id="placementDesc"
+                style="color:var(--text-muted);font-size:0.95rem;line-height:1.7;max-width:560px;margin:0 auto 32px;">
+            </p>
+
+            <!-- Breakdown -->
+            <div class="breakdown-grid">
+                <div class="breakdown-item">
+                    <div class="bk-label">Section 1 – AI & Prompting</div>
+                    <div class="bk-score" id="s1score">—</div>
+                    <div class="ai-feedback-card" id="s1fb" style="display:none;"><span class="ai-tag">🤖 AI
+                            FEEDBACK</span><span id="s1fbText"></span></div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="bk-label">Section 2 – Programming & Logic</div>
+                    <div class="bk-score" id="s2score">—</div>
+                    <div class="ai-feedback-card" id="s2fb" style="display:none;"><span class="ai-tag">🤖 AI
+                            FEEDBACK</span><span id="s2fbText"></span></div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="bk-label">Section 3 – AI Workflow & Agents</div>
+                    <div class="bk-score" id="s3score">—</div>
+                    <div class="ai-feedback-card" id="s3fb" style="display:none;"><span class="ai-tag">🤖 AI
+                            FEEDBACK</span><span id="s3fbText"></span></div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="bk-label">Section 4 – Industry Awareness</div>
+                    <div class="bk-score" id="s4score">—</div>
+                    <div class="ai-feedback-card" id="s4fb" style="display:none;"><span class="ai-tag">🤖 AI
+                            FEEDBACK</span><span id="s4fbText"></span></div>
+                </div>
+            </div>
+            <div id="tabSwitchWarn"
+                style="display:none;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:0.82rem;color:#fca5a5;">
+            </div>
+
+            <div id="l3Note"
+                style="display:none;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:12px;padding:16px 20px;margin:20px 0;font-size:0.88rem;color:#fbbf24;">
+            </div>
+
+            <p style="font-size:0.82rem;color:var(--text-muted);margin:20px 0;">
+                Our admissions team will contact you at <strong id="resultEmail"
+                    style="color:var(--text-white);"></strong> within 2 business days.
+            </p>
+
+            <a href="index.html#apply" class="results-cta"><i class="bi bi-rocket-takeoff-fill"></i> Apply Now</a>
+            <br><br>
+            <a href="index.html" style="color:var(--text-muted);font-size:0.85rem;">← Back to SkillsFuture</a>
+        </div>
+    </div>
+
+    <script src="assets/js/assessment.js"></script>
+
+</body>
+
+</html>
